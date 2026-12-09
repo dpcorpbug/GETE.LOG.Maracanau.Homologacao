@@ -1,0 +1,16 @@
+
+*{box-sizing:border-box}body{margin:0;background:#eef4f8;color:#173651;font:1rem system-ui}main{max-width:28rem;margin:10vh auto;padding:1.5rem;background:white;border-radius:14px;width:calc(100% - 2rem)}label{display:grid;gap:.4rem;margin:1rem 0}input,button{font:inherit;padding:.65rem;border:1px solid #adc1d2;border-radius:6px}button{background:#154e77;color:white;cursor:pointer}button:disabled{opacity:.6}header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:.5rem 1rem;background:white;gap:1rem}iframe{border:0;width:100%;height:100%;display:block}#area{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}[hidden]{display:none!important}
+
+#barraConta{position:relative;z-index:2;display:flex;justify-content:flex-end;flex-wrap:nowrap;gap:.6rem;min-height:30px;padding:2px 8px;background:#edf4f9;border-bottom:1px solid #d4e2ed}
+#nuvemStatus{min-width:0;font-size:.75rem;overflow-wrap:anywhere}
+#menuConta{position:relative;flex:none}
+#menuConta summary{cursor:pointer;font-size:.75rem;font-weight:650;padding:4px 9px;border-radius:5px;color:#154e77;background:#fff;border:1px solid #c1d5e5}
+#acoesConta{position:absolute;right:0;top:calc(100% + 5px);display:grid;gap:.36rem;width:min(250px,calc(100vw - 20px));padding:8px;background:#fff;border:1px solid #c1d5e5;border-radius:8px;box-shadow:0 8px 22px #18365122}
+#acoesConta button{text-align:left;font-size:.82rem;padding:.4rem .55rem}
+#conta{font-size:.75rem;overflow-wrap:anywhere;padding:.2rem}
+ .dialogConta{width:min(32rem,calc(100% - 2rem));max-height:90dvh;overflow:auto;border:1px solid #adc1d2;border-radius:12px;padding:1.25rem;color:#173651}
+.dialogConta input{width:100%}
+
+.saude-dialog{width:min(760px,calc(100% - 24px));padding:20px}.saude-dialog::backdrop{background:#10283c66}.saude-top,.saude-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.saude-top h2{margin:4px 0}.saude-dialog p,.saude-dialog small{color:#53677a;line-height:1.5}.saude-table{overflow:auto}.saude-table table{width:100%;border-collapse:collapse;font-size:.85rem}.saude-table th,.saude-table td{padding:10px 8px;text-align:left;border-bottom:1px solid #e0e8ee}.saude-table th{background:#edf4f9}.saude-table tr[data-status=ok] td:nth-child(2){color:#17663c}.saude-table tr[data-status=fail] td:nth-child(2){color:#a92f32}.saude-table tr[data-status=warn] td:nth-child(2),.saude-table tr[data-status=pending] td:nth-child(2){color:#8c5b12}#saudeHistorico{max-height:180px;overflow:auto;font-size:.8rem;padding-left:20px}.saude-actions{margin:14px 0}
+
+#avisoHomologacao{background:#facc15;color:#422006;text-align:center;font-size:.8rem;line-height:1.35;font-weight:800;padding:7px 12px;letter-spacing:.02em;flex:none}body{min-height:100dvh;display:flex;flex-direction:column}#area{height:auto;flex:1;min-height:0}body:has(#area:not([hidden])){height:100dvh;overflow:hidden}#entrada{margin:8vh auto} @media print{#avisoHomologacao{background:white!important;color:#222!important;border:2px solid #222}}

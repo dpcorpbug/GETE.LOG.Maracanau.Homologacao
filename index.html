@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'; connect-src 'self' https://mymfagvfgiburgvjsexa.supabase.co wss://mymfagvfgiburgvjsexa.supabase.co https://router.project-osrm.org https://tiles-maracanau.geo360.com.br https://server.arcgisonline.com https://tile.openstreetmap.org https://cdn.jsdelivr.net https://cdn.sheetjs.com">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HOMOLOGAÇÃO | GETE.LOG Maracanaú</title>
+<link rel="stylesheet" href="assets/css/entrada.css?v=homolog1">
+<div id="avisoHomologacao" role="note">AMBIENTE DE HOMOLOGAÇÃO — NÃO OFICIAL · NÃO INSIRA DADOS PESSOAIS OU OPERACIONAIS REAIS</div>
+<main id="entrada">
+<h1>GETE.LOG Maracanaú</h1>
+<p>Ambiente de testes — utilize somente sua conta de homologação.</p>
+<form id="login">
+<label>E-mail <input type="email" name="email" autocomplete="username" required></label>
+<label>Senha <input type="password" name="senha" autocomplete="current-password" required></label>
+<button>Entrar</button> <button type="button" id="esqueciSenha">Esqueci minha senha</button>
+</form>
+<form id="senhaConvite" hidden><label>Crie sua senha <input type="password" name="senha" minlength="8" autocomplete="new-password" required></label><button>Salvar senha</button></form><p id="status" role="status"></p>
+</main>
+<section id="area" hidden>
+<header id="barraConta"><span id="nuvemStatus" role="status"></span><details id="menuConta"><summary>Conta e dados</summary><div id="acoesConta"><span id="conta"></span><button type="button" id="nuvemAtualizar">Buscar dados atualizados</button><button type="button" id="nuvemSalvar">Tentar salvar</button><button type="button" id="nuvemBackup">Baixar cópia</button><button type="button" id="abrirConsultaLog" hidden>Consultar Logística</button><button type="button" id="abrirUsuarios" hidden>Administração · Usuários</button><button type="button" id="abrirSaude" hidden>Administração · Saúde do sistema</button><button type="button" id="abrirMinhaConta">Minha conta</button><button id="sair" type="button">Sair</button></div></details></header>
+<iframe id="gete" title="GETE.LOG Maracanaú"></iframe>
+</section>
+<dialog id="gerenciarUsuarios" style="width:min(34rem,calc(100% - 2rem));max-height:90dvh;overflow:auto;border:1px solid #adc1d2;border-radius:12px;padding:1.25rem;color:#173651">
+<h2>Administração · Usuários</h2>
+<section id="gestaoContas">
+<h3>Contas cadastradas</h3>
+<p id="gestaoStatus" role="status"></p>
+<label>Conta <select id="contaGerenciar"></select></label>
+<form id="formGerenciar" hidden>
+<p id="perfilGerenciar"></p>
+<fieldset id="permissoesAtuais"><legend>Permissões da equipe</legend></fieldset>
+<button id="salvarAcessos">Salvar acessos</button>
+<button type="button" id="alternarConta"></button>
+<button type="button" id="excluirConta">Excluir definitivamente</button>
+</form>
+</section>
+<h3>Convidar usuário</h3>
+<form id="formConvite">
+<label>Nome <input name="nome" required maxlength="120"></label>
+<label>E-mail <input name="email" type="email" required maxlength="254"></label>
+<label>Tipo de conta <select id="tipoConta"><option value="logistica">Equipe interna</option><option value="escola">Escola</option><option value="administrador">Administrador</option></select></label>
+<label id="escolhaUnidade" hidden>Unidade <select name="unidade" id="unidadeConvite"></select></label>
+<p id="avisoAdministrador" hidden>Administradores podem editar a rede, operar a Logística e convidar outros administradores.</p><fieldset id="permissoesEquipe"><legend>Permissões da equipe</legend>
+<label><span><input type="checkbox" name="acesso" value="unidades.editar"> Editar unidades de ensino</span></label>
+<label><span><input type="checkbox" name="acesso" value="logistica.consultar"> Consultar a Logística</span></label>
+<label><span><input type="checkbox" name="acesso" value="logistica.operar"> Operar cargas, estoque e expedição</span></label>
+</fieldset>
+<p>Todas as contas recebem consulta à rede. Contas de escola recebem acesso ao Portal vinculado à sua unidade.</p>
+<button id="enviarConvite">Enviar convite</button>
+<button type="button" onclick="this.closest('dialog').close()">Fechar</button>
+</form>
+<p id="conviteStatus" role="status"></p>
+</dialog>
+<dialog id="consultaLog" class="dialogConta">
+<h2>Logística · Consulta</h2>
+<label>Área <select id="consultaLogArea">
+<option value="cargas">Cargas</option><option value="materiais">Estoque</option>
+<option value="entregas">Entregas</option><option value="movimentos">Movimentações</option>
+</select></label>
+<p id="consultaLogStatus" role="status"></p><ul id="consultaLogLista"></ul>
+<button type="button" id="atualizarConsultaLog">Atualizar</button>
+<button type="button" onclick="this.closest('dialog').close()">Fechar</button>
+</dialog>
+<dialog id="recuperarConta" class="dialogConta">
+ <h2>Esqueci minha senha</h2>
+ <form id="formRecuperar">
+  <label>E-mail cadastrado <input name="email" type="email" autocomplete="email" required></label>
+  <button>Enviar link de recuperação</button>
+  <button type="button" data-fechar>Fechar</button>
+ </form>
+ <p id="recuperarStatus" role="status"></p>
+</dialog>
+<dialog id="minhaConta" class="dialogConta">
+ <h2>Minha conta</h2>
+ <p id="emailConta"></p>
+ <form id="formTrocarSenha">
+  <h3>Trocar senha</h3>
+  <label>Nova senha <input name="senha" type="password" autocomplete="new-password" minlength="8" required></label>
+  <button>Salvar nova senha</button>
+ </form>
+ <form id="formTrocarEmail">
+  <h3>Trocar e-mail</h3>
+  <label>Novo e-mail <input name="email" type="email" autocomplete="email" required></label>
+  <button>Solicitar troca de e-mail</button>
+ </form>
+ <p id="minhaContaStatus" role="status"></p>
+ <button type="button" data-fechar>Fechar</button>
+</dialog>
+<dialog id="saudeDialog" class="dialogConta saude-dialog"><div class="saude-top"><div><small>GETELOG.Educ · Diagnóstico administrativo</small><h2>Saúde do sistema</h2></div><button type="button" id="saudeFechar" aria-label="Fechar">Fechar</button></div><p>Observações desta sessão. Um estado favorável não certifica disponibilidade, segurança ou integridade de dados. Nenhuma operação de teste é enviada ao banco.</p><p id="saudeResumo" role="status"></p><div class="saude-table"><table><thead><tr><th>Componente</th><th>Último estado</th><th>Hora</th><th>Falhas</th><th>Atenções</th></tr></thead><tbody id="saudeEstados"></tbody></table></div><h3>Diagnóstico de integridade</h3><p>Verificação somente leitura da base carregada. Não confirma o estado do servidor.</p><button type="button" id="saudeIntegridade">Verificar integridade</button><label for="saudeFiltroIntegridade">Gravidade:</label> <select id="saudeFiltroIntegridade"><option value="todas">Todas</option><option value="alta">Alta</option><option value="atencao">Atenção</option></select><pre id="saudeIntegridadeResultado" role="status" style="white-space:pre-wrap">Verificação ainda não executada.</pre><h3>Histórico de ocorrências</h3><p id="saudeVazio">Nenhuma ocorrência registrada.</p><ul id="saudeHistorico"></ul><div class="saude-actions"><button type="button" id="saudeAtualizar">Atualizar painel</button><button type="button" id="saudeExportar">Exportar diagnóstico</button></div><small>Até 100 mudanças de estado em memória. O histórico é descartado ao encerrar a sessão. Não contém mensagens de erro, credenciais, endereços ou dados de escolas.</small></dialog>
+<script src="assets/js/core/saude.js?v=homolog1"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/painel/conteudo.js?v=homolog1"></script>
+<script src="assets/js/core/entrada.js?v=20261209-homolog1"></script>
+</html>
